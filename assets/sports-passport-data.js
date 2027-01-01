@@ -373,7 +373,7 @@ async function load(name) {
       main.appendChild(footer);
     }
     footer.className = 'site-footer';
-    footer.innerHTML = '<span>Sports Passport · A personal archive of live sports.</span><a href="https://www.alexlford.com/">Back to alexlford.com ↗</a>';
+    footer.innerHTML = '<span>Sports Passport · A personal archive of live sports.</span><a href="https://www.alexlford.com/">Back to alexlford.com ↗</a><nav class="passport-links" aria-label="Passports"><span class="passport-label">Explore my Passports</span><a data-passport="work" href="https://work.alexlford.com">Work</a><a data-passport="culture" href="https://culture.alexlford.com">Culture</a><span data-passport="sports" aria-current="true">Sports</span><a data-passport="adventures" href="https://adventures.alexlford.com">Adventure</a></nav>';
   }
 
   function boot() {
