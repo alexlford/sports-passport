@@ -196,7 +196,7 @@ def redirect_page(public_path: str, destination: str, section: str | None = None
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 {MARKER}
 <link rel="canonical" href="{canonical}">
-<meta name="robots" content="noindex,follow">
+<meta name="robots" content="noindex, nofollow">
 <title>Sports Passport</title>
 {query_redirect}
 <script>location.replace({json.dumps(destination)}+(location.hash||''));</script>

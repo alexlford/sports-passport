@@ -27,3 +27,7 @@ python tools/validate_data.py
 ```
 
 The public site is hosted with GitHub Pages at `sports.alexlford.com`.
+
+## Search engines
+
+The owner keeps all four Passports out of search engines. Every page carries `noindex, nofollow`, and `tools/validate_seo.py` requires it. `robots.txt` must keep allowing crawling of public pages, because a search engine has to open a page to read the tag.

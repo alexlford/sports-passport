@@ -74,7 +74,7 @@
       const event = events.find(e => String(e.id) === parts[1]);
       if (!event) return;
       if (D.isNotionalEvent(event)) {
-        upsertMeta('name', 'robots', 'noindex,follow');
+        upsertMeta('name', 'robots', 'noindex, nofollow');
         return;
       }
       const venues = await D.load('venues');

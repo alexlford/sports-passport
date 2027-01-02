@@ -26,14 +26,16 @@ except Exception as exc:
 for event in events:
     if not event.get('id'): continue
     url=f"{ORIGIN}/events/{event['id']}/"
-    page=ROOT/'events'/event['id']/'index.html'
-    text=page.read_text(encoding='utf-8') if page.is_file() else ''
     if confirmed(event):
         if url not in urls: errors.append(f'confirmed event missing from sitemap: {event["id"]}')
-        if 'name="robots" content="noindex' in text: errors.append(f'confirmed event incorrectly noindexed: {event["id"]}')
     else:
         if url in urls: errors.append(f'notional event must not be in sitemap: {event["id"]}')
-        if '<meta name="robots" content="noindex,follow">' not in text: errors.append(f'notional event missing static noindex: {event["id"]}')
+
+# The owner keeps this site out of search engines, so every page must carry exactly one noindex tag.
+pages=[p for p in ROOT.rglob('*.html') if not {'node_modules','test-results','playwright-report','diagnostics'} & set(p.relative_to(ROOT).parts)]
+for page in pages:
+    robots=re.findall(r'<meta\s+name=["\']robots["\'][^>]*>',page.read_text(encoding='utf-8'),re.I)
+    if len(robots)!=1 or 'noindex' not in robots[0]: errors.append(f'{page.relative_to(ROOT)} must have exactly one noindex robots tag')
 
 canonical_teams={aliases.get(team,team) for event in events for team in event.get('teams',[])}
 for team in canonical_teams:
@@ -51,7 +53,7 @@ for token,label in (
     ("'@type': 'Place'",'Place JSON-LD'),
     ("og:image",'Open Graph image'),
     ("twitter:image",'Twitter image'),
-    ("noindex,follow",'runtime notional noindex fallback'),
+    ("noindex, nofollow",'runtime notional noindex fallback'),
 ):
     if token not in seo: errors.append(f'SEO runtime missing {label}')
 if "seo.src = '/assets/seo.js'" not in shared: errors.append('shared runtime does not load assets/seo.js')
@@ -59,6 +61,4 @@ if not (ROOT/'assets'/'social-card.svg').is_file(): errors.append('missing socia
 
 if errors:
     print('\n'.join('ERROR: '+e for e in errors)); sys.exit(1)
-confirmed_count=sum(1 for e in events if e.get('id') and confirmed(e))
-notional_count=sum(1 for e in events if e.get('id') and not confirmed(e))
-print(f'OK: SEO policy indexes {confirmed_count} confirmed/documented events, all {len(canonical_teams)} teams and {len(venues)} venues; {notional_count} reconstructed event pages are noindex.')
+print(f'OK: all {len(pages)} pages are noindex; the sitemap covers confirmed events, {len(canonical_teams)} teams and {len(venues)} venues.')
