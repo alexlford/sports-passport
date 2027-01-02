@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Mark reconstructed/notional Event Passports noindex,follow in generated HTML."""
+"""Mark reconstructed/notional Event Passports noindex, nofollow in generated HTML."""
 from pathlib import Path
 import json
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
-META = '<meta name="robots" content="noindex,follow">'
+META = '<meta name="robots" content="noindex, nofollow">'
 
 
 def main():
@@ -22,7 +22,7 @@ def main():
         text = text.replace('</head>', META + '\n</head>', 1)
         path.write_text(text, encoding='utf-8')
         touched += 1
-    print(f'Marked {touched} reconstructed Event Passports noindex,follow.')
+    print(f'Marked {touched} reconstructed Event Passports noindex, nofollow.')
 
 
 if __name__ == '__main__':
